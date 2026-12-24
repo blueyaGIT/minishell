@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:47:30 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/24 17:56:57 by dalbano          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,11 @@ void	ft_free_io(t_redir *io)
 	if (!io)
 		return ;
 	refresh_io(io);
-	if (io->infiles)
-		free_redir_files(io->infiles);
-	if (io->outfiles)
-		free_redir_files(io->outfiles);
+	free_redir_files(io->files);
 	if (io && io->fd_out > 2)
 		close(io->fd_out);
 	if (io && io->fd_in > 2)
 		close(io->fd_in);
-	if (io && io->hrd_del)
-		free(io->hrd_del);
 	if (io)
 		ft_free_ptr(io);
 }
@@ -54,11 +49,6 @@ void	help_free(t_command *cmd)
 		free(cmd->cmd);
 	if (cmd->cpath)
 		free(cmd->cpath);
-	if (cmd->filename)
-	{
-		free(cmd->filename);
-		cmd->filename = NULL;
-	}
 }
 
 void	ft_free_command(t_command *cmd)
@@ -82,21 +72,4 @@ void	ft_free_command(t_command *cmd)
 		free(cmd->pipe_fd);
 	ft_free_io(cmd->io);
 	free(cmd);
-}
-
-void	free_token(t_token *token)
-{
-	t_token	*tmp;
-
-	while (token)
-	{
-		tmp = token->next;
-		if (token->value)
-		{
-			free(token->value);
-			token->value = NULL;
-		}
-		free(token);
-		token = tmp;
-	}
 }

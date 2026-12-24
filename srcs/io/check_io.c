@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_io.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/08 14:46:24 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/24 18:08:49 by dalbano          ###   ########.fr       */
+/*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,5 @@
 
 bool	check_io(t_redir *io)
 {
-	if (!io || (!io->infiles && !io->outfiles))
-		return (true);
-	if (io->infiles && io->fd_in == -1)
-		return (false);
-	else if (io->outfiles && io->fd_out == -1)
-		return (false);
-	return (true);
+	return (!io || !io->failed);
 }

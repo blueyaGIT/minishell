@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:46:13 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/24 18:15:19 by dalbano          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,14 @@
 
 int			g_ecode;
 
-static void	if_cmd_empty(t_shell *shell, t_command *cmd)
-{
-	int	i;
-
-	if (!cmd || !cmd->cmd || cmd->cmd[0] == '\0')
-	{
-		if (cmd && cmd->args && cmd->args[1])
-		{
-			if (cmd->cmd)
-				free(cmd->cmd);
-			cmd->cmd = ft_strdup(cmd->args[1]);
-			i = 1;
-			while (cmd->args[i])
-			{
-				cmd->args[i - 1] = cmd->args[i];
-				i++;
-			}
-			cmd->args[i - 1] = NULL;
-			prep_cmd(shell, cmd);
-			return ;
-		}
-		kill_shell(shell, EXIT_SUCCESS);
-	}
-}
-
 int	prep_cmd(t_shell *shell, t_command *cmd)
 {
 	int	ecode;
 
 	if (cmd && cmd->io && !check_io(cmd->io))
 		kill_shell(shell, EXIT_FAILURE);
-	if_cmd_empty(shell, cmd);
+	if (!cmd->cmd)
+		kill_shell(shell, EXIT_SUCCESS);
 	fds_init(shell->cmd_list, cmd);
 	if (!refresh_pipes(cmd->io))
 		kill_shell(shell, EXIT_FAILURE);
@@ -78,7 +54,7 @@ int	exec_builtin(t_shell *shell, t_command *instr)
 	else if (ft_strncmp(instr->cmd, "cd", 3) == 0)
 		temp = exec_cd(shell, instr->args);
 	else if (ft_strncmp(instr->cmd, "echo", 5) == 0)
-		temp = exec_echo(shell, instr->args);
+		temp = exec_echo(instr->args);
 	else if (ft_strncmp(instr->cmd, "export", 7) == 0)
 		temp = exec_export(shell, instr->args);
 	else if (ft_strncmp(instr->cmd, "unset", 6) == 0)
@@ -94,7 +70,7 @@ static int	check_data(t_shell *shell)
 	if (process_heredocs(shell) != EXIT_SUCCESS)
 		return (EXIT_FAILURE);
 	fix_redir(shell);
-	if (!shell->cmd_list->cmd)
+	if (!shell->cmd_list->cmd && !shell->cmd_list->pipe_flag)
 	{
 		if (shell->cmd_list->io && !check_io(shell->cmd_list->io))
 			return (EXIT_FAILURE);
@@ -122,13 +98,7 @@ int	ft_exec(t_shell *shell)
 	if (temp != 127)
 		return (temp);
 	temp = make_children(shell);
-	if (shell->cmd_list && shell->cmd_list->cmd
-		&& ft_strcmp(shell->cmd_list->cmd, "HRD") == 0)
-		ft_printf("");
-	else if (shell->cmd_list && shell->cmd_list->cmd
-		&& ft_strcmp(shell->cmd_list->cmd, "cat") == 0)
-		ft_printf("");
-	else if (temp == 127)
+	if (temp == 127 && shell->cmd_list->cmd)
 		ft_printf("minishell: command not found: %s\n", shell->cmd_list->cmd);
 	return (temp);
 }

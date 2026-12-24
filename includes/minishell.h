@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lkloters <lkloters@student.42heilbronn.    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:42:49 by dalbano           #+#    #+#             */
-/*   Updated: 2026/07/28 14:58:06 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@
 # include <unistd.h>
 
 /* INCLUDES */
-# include "libft/libft.h"
+# include "libft.h"
 # include "shell.h"
 # include "builtin.h"
 # include "debug.h"
@@ -43,8 +43,8 @@
 # include "pipes.h"
 # include "signals.h"
 # include "utils.h"
-# include "input.h"
 # include "lexer.h"
+# include "expander.h"
 
 /* READLINE INCLUDES */
 # include <readline/history.h>

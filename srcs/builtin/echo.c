@@ -3,37 +3,47 @@
 /*                                                        :::      ::::::::   */
 /*   echo.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/08 14:43:39 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/08 14:43:41 by dalbano          ###   ########.fr       */
+/*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	exec_echo(t_shell *shell, char **args)
+static bool	is_n_option(char *arg)
 {
 	int	i;
 
+	if (arg[0] != '-' || arg[1] != 'n')
+		return (false);
+	i = 1;
+	while (arg[i] == 'n')
+		i++;
+	return (arg[i] == '\0');
+}
+
+int	exec_echo(char **args)
+{
+	int		i;
+	bool	newline;
+
 	i = 0;
-	if (!args || !args[0])
-		return (EXIT_SUCCESS);
-	while (args[i])
+	newline = true;
+	while (args[i] && is_n_option(args[i]))
 	{
-		if (ft_printf("%s", args[i]) == -1)
-			return (EXIT_FAILURE);
-		if (args[i + 1] && args[i][0] != '\0')
-		{
-			if (ft_printf(" ") == -1)
-				return (EXIT_FAILURE);
-		}
+		newline = false;
 		i++;
 	}
-	if (!shell->cmd_list->is_echo_n)
+	while (args[i])
 	{
-		if (ft_printf("\n") == -1)
-			return (EXIT_FAILURE);
+		ft_putstr_fd(args[i], STDOUT_FILENO);
+		if (args[i + 1])
+			ft_putstr_fd(" ", STDOUT_FILENO);
+		i++;
 	}
+	if (newline)
+		ft_putstr_fd("\n", STDOUT_FILENO);
 	return (EXIT_SUCCESS);
 }

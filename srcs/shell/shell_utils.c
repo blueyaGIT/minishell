@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   shell_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:47:26 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/08 14:47:27 by dalbano          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	free_command_list(t_command *cmd_list)
+void	free_command_list(t_command *cmd_list)
 {
 	t_command	*current;
 	t_command	*temp;
@@ -38,34 +38,10 @@ void	reload_shell(t_shell *shell)
 		free(shell->input);
 		shell->input = NULL;
 	}
-	if (shell && shell->token)
-	{
-		free_token(shell->token);
-		shell->token = NULL;
-	}
-	if (shell && shell->tokens)
-	{
-		ft_free_arr(shell->tokens);
-		shell->tokens = NULL;
-	}
 	if (shell && shell->cmd_list)
 	{
 		free_command_list(shell->cmd_list);
 		shell->cmd_list = NULL;
-	}
-}
-
-void	ft_free_tok(t_shell *shell)
-{
-	if (shell && shell->token)
-	{
-		free_token(shell->token);
-		shell->token = NULL;
-	}
-	if (shell && shell->tokens)
-	{
-		ft_free_arr(shell->tokens);
-		shell->tokens = NULL;
 	}
 }
 
@@ -76,7 +52,6 @@ void	ft_free_shell(t_shell *shell)
 		free(shell->input);
 		shell->input = NULL;
 	}
-	ft_free_tok(shell);
 	if (shell && shell->cmd_list)
 	{
 		free_command_list(shell->cmd_list);

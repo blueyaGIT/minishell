@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   shell.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:43:07 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/24 17:56:57 by dalbano          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,54 +23,42 @@ typedef enum e_token_type
 	T_REDIR_OUT,
 	T_APPEND,
 	T_HEREDOC,
-	BUILTIN,
-	COMMAND,
-	ARGUMENT,
-	ASSIGNMENT,
-	FILENAME,
-	HEREDOC_DELIM,
 }						t_token_type;
 
 typedef struct s_token
 {
 	t_token_type		type;
 	char				*value;
-	bool				is_echo_n;
-	bool				is_removed;
-	bool				is_echo;
-	bool				add_space;
 	struct s_token		*next;
-	struct s_token		*prev;
 }						t_token;
 
+/* for a heredoc, filename is the delimiter */
 typedef struct s_redir_file
 {
 	char				*filename;
 	t_token_type		type;
+	bool				expand;
+	bool				ambiguous;
+	int					heredoc_fd;
 	struct s_redir_file	*next;
 }						t_redir_file;
 
 typedef struct s_redir
 {
-	t_redir_file		*infiles;
-	t_redir_file		*outfiles;
-	t_token_type		hrd_sep;
-	char				*hrd_del;
-	bool				hrd_flag;
+	t_redir_file		*files;
+	bool				failed;
 	int					fd_in;
 	int					fd_out;
 	int					stdin_backup;
 	int					stdout_backup;
 }						t_redir;
 
+/* cmd is the command name, args only the arguments after it */
 typedef struct s_command
 {
 	char				*cmd;
 	char				*cpath;
 	char				**args;
-	char				*filename;
-	bool				is_echo;
-	bool				is_echo_n;
 	bool				pipe_flag;
 	int					*pipe_fd;
 	t_redir				*io;
@@ -81,9 +69,7 @@ typedef struct s_command
 typedef struct s_shell
 {
 	char				*input;
-	char				**tokens;
 	char				**env;
-	t_token				*token;
 	t_command			*cmd_list;
 	bool				has_error;
 	int					amount_here;
@@ -97,6 +83,6 @@ int						kill_shell(t_shell *shell, int ecode);
 void					refresh_shell(t_shell *shell);
 void					ft_free_shell(t_shell *shell);
 void					reload_shell(t_shell *shell);
-void					ft_free_tok(t_shell *shell);
+void					free_command_list(t_command *cmd_list);
 
 #endif /* SHELL_H */

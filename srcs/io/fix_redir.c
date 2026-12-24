@@ -3,86 +3,70 @@
 /*                                                        :::      ::::::::   */
 /*   fix_redir.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/08 14:46:26 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/24 17:56:57 by dalbano          ###   ########.fr       */
+/*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	handle_infile(t_shell *shell)
+static int	open_file(t_redir_file *file)
 {
-	t_command		*cmd;
-	t_redir_file	*current_file;
+	int	fd;
 
-	cmd = shell->cmd_list;
-	while (cmd)
+	if (file->type == T_HEREDOC)
 	{
-		if (cmd->io && cmd->io->infiles)
-		{
-			current_file = cmd->io->infiles;
-			while (current_file)
-			{
-				if (cmd->io->fd_in != -1)
-					close(cmd->io->fd_in);
-				cmd->io->fd_in = open(current_file->filename, O_RDONLY);
-				if (cmd->io->fd_in == -1)
-				{
-					perror(current_file->filename);
-					shell->last_exitcode = 1;
-					break ;
-				}
-				current_file = current_file->next;
-			}
-		}
-		cmd = cmd->next;
+		fd = file->heredoc_fd;
+		file->heredoc_fd = -1;
+		return (fd);
 	}
+	if (file->type == T_REDIR_IN)
+		return (open(file->filename, O_RDONLY));
+	if (file->type == T_APPEND)
+		return (open(file->filename, O_CREAT | O_WRONLY | O_APPEND, 0644));
+	return (open(file->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644));
 }
 
-static int	open_outfile(t_redir_file *current_file)
+static bool	open_redir(t_redir *io, t_redir_file *file)
 {
-	if (current_file->type == T_APPEND)
-		return (open(current_file->filename,
-				O_CREAT | O_WRONLY | O_APPEND, 0644));
-	return (open(current_file->filename,
-			O_CREAT | O_WRONLY | O_TRUNC, 0644));
+	int	*target;
+	int	fd;
+
+	if (file->ambiguous)
+		return (ft_fprintf(STDERR_FILENO,
+				"minishell: %s: ambiguous redirect\n", file->filename), false);
+	fd = open_file(file);
+	if (fd == -1)
+		return (ft_fprintf(STDERR_FILENO, "minishell: %s: %s\n",
+				file->filename, strerror(errno)), false);
+	target = &io->fd_out;
+	if (file->type == T_REDIR_IN || file->type == T_HEREDOC)
+		target = &io->fd_in;
+	if (*target != -1)
+		close(*target);
+	*target = fd;
+	return (true);
 }
 
-void	handle_outfile(t_shell *shell)
-{
-	t_command		*cmd;
-	t_redir_file	*current_file;
-
-	cmd = shell->cmd_list;
-	while (cmd)
-	{
-		if (cmd->io && cmd->io->outfiles)
-		{
-			current_file = cmd->io->outfiles;
-			while (current_file)
-			{
-				if (cmd->io->fd_out != -1)
-					close(cmd->io->fd_out);
-				cmd->io->fd_out = open_outfile(current_file);
-				if (cmd->io->fd_out == -1)
-				{
-					perror(current_file->filename);
-					shell->last_exitcode = 1;
-					break ;
-				}
-				current_file = current_file->next;
-			}
-		}
-		cmd = cmd->next;
-	}
-}
-
+/* opens from left to right and stops at the first error, like bash */
 void	fix_redir(t_shell *shell)
 {
-	if (!shell || !shell->cmd_list)
-		return ;
-	handle_outfile(shell);
-	handle_infile(shell);
+	t_command		*cmd;
+	t_redir_file	*file;
+
+	cmd = shell->cmd_list;
+	while (cmd)
+	{
+		file = NULL;
+		if (cmd->io)
+			file = cmd->io->files;
+		while (file && !cmd->io->failed)
+		{
+			cmd->io->failed = !open_redir(cmd->io, file);
+			file = file->next;
+		}
+		cmd = cmd->next;
+	}
 }

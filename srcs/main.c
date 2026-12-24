@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:47:37 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/24 18:13:10 by dalbano          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,9 @@ int	main(int argc, char *argv[], char **envp)
 		shell.input = read_line(PROMPT);
 		if (!shell.input)
 			break ;
-		if (process_and_execute_input(&shell))
-			g_ecode = ft_exec(&shell);
-		else
-			g_ecode = 1;
+		if (parse_input(&shell))
+			shell.last_exitcode = ft_exec(&shell);
+		g_ecode = shell.last_exitcode;
 		reload_shell(&shell);
 	}
 	kill_shell(&shell, g_ecode);

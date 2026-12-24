@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:41:53 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/08 14:41:57 by dalbano          ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,10 @@ int		exec_env(t_shell *shell, char **args);
 int		exec_exit(t_shell *shell, char **args);
 int		exec_pwd(t_shell *shell);
 int		exec_cd(t_shell *shell, char **args);
-int		exec_echo(t_shell *shell, char **args);
+int		exec_echo(char **args);
 int		exec_export(t_shell *shell, char **args);
 int		exec_unset(t_shell *shell, char **args);
-int		exec_heredoc(t_shell *shell, char *delimiter);
+int		exec_heredoc(t_shell *shell, t_redir_file *file);
 char	*ft_strjoin_three(const char *s1, const char *s2, const char *s3);
 int		is_valid_varname_export(const char *s);
 bool	is_valid_varname(char *str);

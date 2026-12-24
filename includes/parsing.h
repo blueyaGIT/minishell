@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/08 14:42:56 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/08 14:42:58 by dalbano          ###   ########.fr       */
+/*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,13 @@
 
 # include "minishell.h"
 
-int			process_and_execute_input(t_shell *shell);
-t_command	*parse_code(t_token *token);
-int			insert_pipe(t_token *token);
-bool		valid_syntax(t_token *token);
-t_token		*handle_word(t_token *token, t_command **command);
-t_token		*handle_pipe(t_token *token, t_command **command);
-t_token		*handle_redirection(t_token *token, t_command **command);
-void		command_add_back(t_command **command, t_command *new);
-t_command	*command_last(t_command *command);
-t_command	*new_command(void);
-void		init_command(t_command *command);
-bool		is_word(t_token_type type);
-bool		is_redirection_token(t_token *token);
+bool		parse_input(t_shell *shell);
+bool		valid_quotes(char *input);
+bool		valid_syntax(t_token *tokens);
+t_command	*build_commands(t_token *token, t_shell *shell);
+bool		add_redirection(t_command *cmd, t_token_type type, char *raw,
+				t_shell *shell);
+t_command	*add_command(t_command **list);
+bool		add_to_array(char ***array, char *str);
 
 #endif /* PARSING_H */

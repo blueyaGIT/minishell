@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dalbano <dalbano@student.42heilbronn.de    +#+  +:+       +#+        */
+/*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/08 14:46:11 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/08 14:46:12 by dalbano          ###   ########.fr       */
+/*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
+/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,24 +14,23 @@
 
 int	process_heredocs(t_shell *shell)
 {
-	t_command	*cmd;
-	t_command	*original_cmd;
+	t_command		*cmd;
+	t_redir_file	*file;
 
 	cmd = shell->cmd_list;
-	original_cmd = shell->cmd_list;
 	while (cmd)
 	{
-		if (cmd->io && cmd->io->hrd_flag && cmd->io->hrd_del)
+		file = NULL;
+		if (cmd->io)
+			file = cmd->io->files;
+		while (file)
 		{
-			shell->cmd_list = cmd;
-			if (exec_heredoc(shell, cmd->io->hrd_del) != EXIT_SUCCESS)
-			{
-				shell->cmd_list = original_cmd;
+			if (file->type == T_HEREDOC
+				&& exec_heredoc(shell, file) != EXIT_SUCCESS)
 				return (EXIT_FAILURE);
-			}
+			file = file->next;
 		}
 		cmd = cmd->next;
 	}
-	shell->cmd_list = original_cmd;
 	return (EXIT_SUCCESS);
 }
