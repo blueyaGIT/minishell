@@ -14,7 +14,8 @@
 
 void	flood_fill_target(char **map, int x, int y, char target)
 {
-	if (x < 0 || y < 0 || !map[y] || map[y][x] == '\0' || map[y][x] == target || map[y][x] == 'F')
+	if (x < 0 || y < 0 || !map[y] || map[y][x] == '\0'
+		|| map[y][x] == target || map[y][x] == 'F')
 		return ;
 	map[y][x] = 'F';
 	flood_fill_target(map, x + 1, y, target);

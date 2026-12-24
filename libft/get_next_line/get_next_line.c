@@ -95,28 +95,24 @@ char	*get_next_line(int fd)
 {
 	static char	*remainder[FOPEN_MAX + 1];
 	char		*new_string;
-	char		*updated_remainder[FOPEN_MAX + 1];
+	char		*updated_remainder;
 
 	remainder[fd] = read_line(fd, remainder[fd]);
 	if (!remainder[fd])
 		return (NULL);
-	if (remainder[fd][0] == '\0')
-	{
-		free (remainder[fd]);
-		remainder[fd] = NULL;
-		return (NULL);
-	}
-	new_string = string_line(remainder[fd]);
+	new_string = NULL;
+	if (remainder[fd][0] != '\0')
+		new_string = string_line(remainder[fd]);
 	if (!new_string)
 	{
 		free(remainder[fd]);
 		remainder[fd] = NULL;
 		return (NULL);
 	}
-	updated_remainder[fd] = update(remainder[fd], ft_strlen(new_string));
+	updated_remainder = update(remainder[fd], ft_strlen(new_string));
 	free(remainder[fd]);
-	remainder[fd] = updated_remainder[fd];
-	if (!updated_remainder[fd])
+	remainder[fd] = updated_remainder;
+	if (!updated_remainder)
 		return (free(new_string), NULL);
 	return (new_string);
 }
