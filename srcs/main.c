@@ -12,33 +12,31 @@
 
 #include "minishell.h"
 
-static void	initialize_shell(t_shell *shell, char **argv, char **envp)
-{
-	(void)argv;
-	ft_memset(shell, 0, sizeof(t_shell));
-	if (!shell_init(shell, envp))
-		exit(EXIT_FAILURE);
-	ft_print_logo(envp);
-}
-
 int	main(int argc, char *argv[], char **envp)
 {
 	t_shell	shell;
 
+	(void)argv;
 	if (argc != 1)
-		return (ft_printf(RED "ERROR Input format: ./minishell\n" RESET));
-	initialize_shell(&shell, argv, envp);
+		return (ft_putendl_fd("Usage: ./minishell", 2), 1);
+	ft_memset(&shell, 0, sizeof(t_shell));
+	shell_init(&shell, envp);
 	while (1)
 	{
 		init_signals();
 		shell.input = read_line(PROMPT);
+		if (g_signal == SIGINT)
+		{
+			shell.last_exitcode = 130;
+			g_signal = 0;
+		}
 		if (!shell.input)
 			break ;
 		if (parse_input(&shell))
 			shell.last_exitcode = ft_exec(&shell);
-		g_ecode = shell.last_exitcode;
 		reload_shell(&shell);
 	}
-	kill_shell(&shell, g_ecode);
+	ft_putendl_fd("exit", 2);
+	kill_shell(&shell, shell.last_exitcode);
 	return (0);
 }
