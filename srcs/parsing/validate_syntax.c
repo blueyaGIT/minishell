@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   syntax_check.c                                     :+:      :+:    :+:   */
+/*   validate_syntax.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,18 +12,16 @@
 
 #include "minishell.h"
 
-
-
-static char	*find_unexpected_token(t_token *token)
+static char	*find_syntax_error(t_token *token)
 {
 	t_token_type	prev;
 
 	prev = T_PIPE;
 	while (token)
 	{
-		if (token->type != T_WORD && is_redirection(prev))
+		if (is_redirection(prev) && token->type != T_WORD)
 			return (token->value);
-		if (token->type == T_PIPE && prev == T_PIPE)
+		if (prev == T_PIPE && token->type == T_PIPE)
 			return (token->value);
 		prev = token->type;
 		token = token->next;
@@ -32,14 +30,16 @@ static char	*find_unexpected_token(t_token *token)
 		return ("newline");
 	return (NULL);
 }
-bool	valid_syntax(t_token *tokens)
-{
-	char	*unexpected;
 
-	unexpected = find_unexpected_token(tokens);
-	if (!unexpected)
+bool	valid_syntax(t_shell *shell, t_token *tokens)
+{
+	char	*error;
+
+	error = find_syntax_error(tokens);
+	if (!error)
 		return (true);
 	ft_fprintf(STDERR_FILENO,
-		"minishell: syntax error near unexpected token `%s'\n", unexpected);
+		"minishell: syntax error near unexpected token `%s'\n", error);
+	shell->last_exitcode = 2;
 	return (false);
 }

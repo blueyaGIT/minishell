@@ -50,8 +50,8 @@ SRCS		= main.c \
 			  parsing/build_commands.c \
 			  parsing/command_utils.c \
 			  parsing/parsing.c \
-			  parsing/syntax_check.c \
 			  parsing/validate_input.c \
+			  parsing/validate_syntax.c \
 			  pipes/kill_pipes.c \
 			  pipes/pipes_init.c \
 			  pipes/refresh_pipes.c \

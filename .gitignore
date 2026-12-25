@@ -12,6 +12,7 @@
 *.a
 
 # Test files #
+tests/
 
 # Subjet files #
 *.pdf

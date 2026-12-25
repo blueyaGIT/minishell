@@ -12,9 +12,9 @@
 
 #include "minishell.h"
 
-bool parse_input(t_shell *shell)
+bool	parse_input(t_shell *shell)
 {
-	t_token *tokens;
+	t_token	*tokens;
 
 	if (!valid_input(shell))
 		return (false);

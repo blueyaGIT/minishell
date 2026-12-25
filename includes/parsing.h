@@ -17,7 +17,7 @@
 
 bool		parse_input(t_shell *shell);
 bool		valid_input(t_shell *shell);
-bool		valid_syntax(t_token *tokens);
+bool		valid_syntax(t_shell *shell, t_token *tokens);
 t_command	*build_commands(t_token *token, t_shell *shell);
 bool		add_redirection(t_command *cmd, t_token_type type, char *raw,
 				t_shell *shell);
