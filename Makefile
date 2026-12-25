@@ -38,6 +38,8 @@ SRCS		= main.c \
 			  expander/expand_dollar.c \
 			  expander/expand_utils.c \
 			  expander/expand_word.c \
+			  gc/gc_add.c \
+			  gc/gc_free.c \
 			  io/check_io.c \
 			  io/fix_redir.c \
 			  io/init_io.c \

@@ -31,6 +31,7 @@
 
 /* INCLUDES */
 # include "libft.h"
+# include "gc.h"
 # include "shell.h"
 # include "builtin.h"
 # include "debug.h"

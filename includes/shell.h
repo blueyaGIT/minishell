@@ -14,6 +14,7 @@
 # define SHELL_H
 
 # include "minishell.h"
+# include "gc.h"
 
 typedef enum e_token_type
 {
@@ -68,6 +69,8 @@ typedef struct s_command
 
 typedef struct s_shell
 {
+	t_gc				*gc_line;
+    t_gc				*gc_shell;
 	char				*input;
 	char				**env;
 	t_command			*cmd_list;
