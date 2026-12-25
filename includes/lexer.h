@@ -22,4 +22,4 @@ bool	is_operator(char c);
 bool	is_redirection(t_token_type type);
 char	update_quote(char quote, char c);
 
-#endif /* LEXER_H */
+#endif

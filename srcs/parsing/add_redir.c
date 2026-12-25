@@ -1,25 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   add_redirection.c                                  :+:      :+:    :+:   */
+/*   add_redir.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/25 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static char	*remove_quotes(char *raw)
+static char	*remove_quotes(t_shell *shell, char *raw)
 {
 	char	*result;
 	char	quote;
 	char	new_quote;
 	int		len;
 
-	result = ft_strdup(raw);
+	result = gc_malloc(shell, ft_strlen(raw) + 1, GC_LINE);
 	if (!result)
 		return (NULL);
 	quote = 0;
@@ -36,43 +36,50 @@ static char	*remove_quotes(char *raw)
 	return (result);
 }
 
-static void	set_heredoc(t_redir_file *file, char *raw)
+static bool	set_heredoc(t_shell *shell, t_redir_file *file, char *raw)
 {
-	file->filename = remove_quotes(raw);
+	file->filename = remove_quotes(shell, raw);
 	file->expand = (!ft_strchr(raw, '\'') && !ft_strchr(raw, '"'));
+	return (file->filename != NULL);
 }
 
-/* a target must be exactly one word, otherwise it is ambiguous (> $UNSET) */
-static void	set_filename(t_redir_file *file, char *raw, t_shell *shell)
+static bool	set_filename(t_shell *shell, t_redir_file *file, char *raw)
 {
 	char	**words;
 
-	words = expand_word(raw, shell, true);
+	words = expand_word(shell, raw, true);
 	if (!words)
-		return ;
-	file->ambiguous = (ft_arrlen(words) != 1);
+		return (false);
+	file->ambiguous = (!words[0] || words[1]);
 	if (file->ambiguous)
-		file->filename = ft_strdup(raw);
+		file->filename = raw;
 	else
-		file->filename = ft_strdup(words[0]);
-	ft_free_arr(words);
+		file->filename = words[0];
+	return (true);
 }
 
-bool	add_redirection(t_command *cmd, t_token_type type, char *raw,
-		t_shell *shell)
+bool	add_redir(t_shell *shell, t_command *cmd, t_token_type type,
+		char *raw)
 {
 	t_redir_file	*file;
+	t_redir_file	**last;
+	bool			ok;
 
-	if (!cmd->io)
-		cmd->io = new_io();
-	if (!cmd->io)
-		return (false);
-	file = add_redir_file(&cmd->io->files, type);
+	file = gc_malloc(shell, sizeof(t_redir_file), GC_LINE);
 	if (!file)
 		return (false);
+	ft_memset(file, 0, sizeof(t_redir_file));
+	file->type = type;
+	file->heredoc_fd = -1;
 	if (type == T_HEREDOC)
-		set_heredoc(file, raw);
+		ok = set_heredoc(shell, file, raw);
 	else
-		set_filename(file, raw, shell);
-	return (file->filename != NULL);
+		ok = set_filename(shell, file, raw);
+	if (!ok)
+		return (false);
+	last = &cmd->redirs;
+	while (*last)
+		last = &(*last)->next;
+	*last = file;
+	return (true);
 }

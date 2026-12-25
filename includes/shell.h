@@ -6,7 +6,7 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:43:07 by dalbano           #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/25 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,27 +44,11 @@ typedef struct s_redir_file
 	struct s_redir_file	*next;
 }						t_redir_file;
 
-typedef struct s_redir
-{
-	t_redir_file		*files;
-	bool				failed;
-	int					fd_in;
-	int					fd_out;
-	int					stdin_backup;
-	int					stdout_backup;
-}						t_redir;
-
-/* cmd is the command name, args only the arguments after it */
 typedef struct s_command
 {
-	char				*cmd;
-	char				*cpath;
-	char				**args;
-	bool				pipe_flag;
-	int					*pipe_fd;
-	t_redir				*io;
+	char				**argv;
+	t_redir_file		*redirs;
 	struct s_command	*next;
-	struct s_command	*prev;
 }						t_command;
 
 typedef struct s_shell

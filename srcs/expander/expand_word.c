@@ -48,6 +48,30 @@ static int	expand_next(t_expand *x, char *raw)
  * One word can become 0, 1 or more words, so the result is an array.
  * Returns NULL if malloc failed.
  */
+
+/* heredoc lines: only $ is special, quotes are normal characters */
+char	*expand_heredoc_line(char *line, t_shell *shell)
+{
+	t_expand	x;
+	int			i;
+	
+	ft_memset(&x, 0, sizeof(x));
+	x.shell = shell;
+	x.quote = '"';
+	add_text(&x, "", 0);
+	i = 0;
+	while (line[i])
+	{
+		if (line[i] == '$')
+		i += expand_dollar(&x, line + i);
+		else
+		add_text(&x, line + i++, 1);
+	}
+	if (x.error)
+	return (free(x.word), NULL);
+	return (x.word);
+}
+
 char	**expand_word(char *raw, t_shell *shell, bool split)
 {
 	t_expand	x;
@@ -64,27 +88,4 @@ char	**expand_word(char *raw, t_shell *shell, bool split)
 	if (x.error || !x.words)
 		return (ft_free_arr(x.words), NULL);
 	return (x.words);
-}
-
-/* heredoc lines: only $ is special, quotes are normal characters */
-char	*expand_heredoc_line(char *line, t_shell *shell)
-{
-	t_expand	x;
-	int			i;
-
-	ft_memset(&x, 0, sizeof(x));
-	x.shell = shell;
-	x.quote = '"';
-	add_text(&x, "", 0);
-	i = 0;
-	while (line[i])
-	{
-		if (line[i] == '$')
-			i += expand_dollar(&x, line + i);
-		else
-			add_text(&x, line + i++, 1);
-	}
-	if (x.error)
-		return (free(x.word), NULL);
-	return (x.word);
 }

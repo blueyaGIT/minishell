@@ -15,18 +15,14 @@
 
 # include "minishell.h"
 
-/**
- * words: finished words          word:  word being built, NULL = none yet
- * quote: open quote or 0         split: split unquoted values at spaces
- */
 typedef struct s_expand
 {
+	t_shell	*shell;
 	char	**words;
 	char	*word;
 	char	quote;
 	bool	split;
 	bool	error;
-	t_shell	*shell;
 }	t_expand;
 
 char	**expand_word(char *raw, t_shell *shell, bool split);

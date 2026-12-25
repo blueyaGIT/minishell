@@ -6,7 +6,7 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/25 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@
 bool		parse_input(t_shell *shell);
 bool		valid_input(t_shell *shell);
 bool		valid_syntax(t_shell *shell, t_token *tokens);
-t_command	*build_commands(t_token *token, t_shell *shell);
-bool		add_redirection(t_command *cmd, t_token_type type, char *raw,
-				t_shell *shell);
-t_command	*add_command(t_command **list);
-bool		add_to_array(char ***array, char *str);
+t_command	*build_commands(t_shell *shell, t_token *token);
+t_command	*new_command(t_shell *shell, t_command **list);
+bool		append_arg(t_shell *shell, char ***argv, char *str);
+bool		add_redir(t_shell *shell, t_command *cmd, t_token_type type,
+				char *raw);
 
 #endif /* PARSING_H */

@@ -46,7 +46,7 @@ SRCS		= main.c \
 			  io/refresh_io.c \
 			  lexer/lexer.c \
 			  lexer/lexer_utils.c \
-			  parsing/add_redirection.c \
+			  parsing/add_redir.c \
 			  parsing/build_commands.c \
 			  parsing/command_utils.c \
 			  parsing/parsing.c \
@@ -59,8 +59,8 @@ SRCS		= main.c \
 			  shell/refresh_shell.c \
 			  shell/shell_init.c \
 			  shell/shell_utils.c \
+			  signals/init_signals.c \
 			  signals/signals.c \
-			  signals/signals_exec.c \
 			  utils/free.c \
 			  utils/read_line.c \
 			  utils/sys_path_extractor.c
