@@ -58,9 +58,9 @@ SRCS		= main.c \
 			  shell/refresh_shell.c \
 			  shell/shell_init.c \
 			  shell/shell_utils.c \
-			  signals/init_signals.c \
+			  signals/signals.c \
+			  signals/signals_exec.c \
 			  utils/free.c \
-			  utils/print_logo.c \
 			  utils/read_line.c \
 			  utils/sys_path_extractor.c
 

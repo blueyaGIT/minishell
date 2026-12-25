@@ -23,7 +23,7 @@ int	main(int argc, char *argv[], char **envp)
 	shell_init(&shell, envp);
 	while (1)
 	{
-		init_signals();
+		set_prompt_signals();
 		shell.input = read_line(PROMPT);
 		if (g_signal == SIGINT)
 		{

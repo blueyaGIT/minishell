@@ -12,8 +12,6 @@
 
 #include "minishell.h"
 
-int			g_ecode;
-
 int	prep_cmd(t_shell *shell, t_command *cmd)
 {
 	int	ecode;
@@ -65,10 +63,13 @@ int	exec_builtin(t_shell *shell, t_command *instr)
 
 static int	check_data(t_shell *shell)
 {
+	int	status;
+
 	if (!shell || !shell->cmd_list)
 		return (EXIT_SUCCESS);
-	if (process_heredocs(shell) != EXIT_SUCCESS)
-		return (EXIT_FAILURE);
+	status = process_heredocs(shell);
+	if (status != EXIT_SUCCESS)
+		return (status);
 	fix_redir(shell);
 	if (!shell->cmd_list->cmd && !shell->cmd_list->pipe_flag)
 	{

@@ -34,7 +34,6 @@
 # include "gc.h"
 # include "shell.h"
 # include "builtin.h"
-# include "debug.h"
 # include "env.h"
 # include "exec.h"
 # include "error.h"
@@ -51,7 +50,7 @@
 # include <readline/history.h>
 # include <readline/readline.h>
 
-extern int	g_ecode;
+extern volatile sig_atomic_t	g_signal;
 
 # define PROMPT "\033[38;5;168m\033[1m🧚>$ \033[0m"
 // # define PROMPT "> "

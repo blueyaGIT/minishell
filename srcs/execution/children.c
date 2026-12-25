@@ -41,6 +41,16 @@
 	* @return The final exit status after interpreting the exit 
 	state(s) of the child processes.
  */
+static void	print_signal_msg(int status)
+{
+	if (!WIFSIGNALED(status))
+		return ;
+	if (WTERMSIG(status) == SIGINT)
+		write(1, "\n", 1);
+	else if (WTERMSIG(status) == SIGQUIT)
+		ft_putendl_fd("Quit (core dumped)", 2);
+}
+
 static int	check_children(t_shell *shell)
 {
 	pid_t	wpid;
@@ -49,7 +59,6 @@ static int	check_children(t_shell *shell)
 
 	kill_fds(shell->cmd_list, false);
 	temp = 0;
-	wpid = 0;
 	while (1)
 	{
 		wpid = waitpid(-1, &exit_status, 0);
@@ -61,6 +70,7 @@ static int	check_children(t_shell *shell)
 		else if (wpid == shell->pid)
 			temp = exit_status;
 	}
+	print_signal_msg(temp);
 	if (WIFSIGNALED(temp))
 		exit_status = 128 + WTERMSIG(temp);
 	else if (WIFEXITED(temp))
@@ -101,17 +111,20 @@ int	make_children(t_shell *shell)
 	int			status;
 
 	command = shell->cmd_list;
-	refresh_signals();
+	set_parent_signals();
 	while (shell->pid != 0 && command)
 	{
 		shell->pid = fork();
 		if (shell->pid == -1)
 			return (ft_printf(RED "ERROR: FORK" RESET), EXIT_FAILURE);
 		else if (shell->pid == 0)
+		{
+			set_child_signals();
 			prep_cmd(shell, command);
+		}
 		command = command->next;
 	}
 	status = check_children(shell);
-	init_signals();
+	set_prompt_signals();
 	return (status);
 }

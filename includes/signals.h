@@ -15,6 +15,10 @@
 
 # include "minishell.h"
 
-void	init_signals(void);
-void	refresh_signals(void);
-#endif /* SIGNALS_H */
+void	set_signal(int sig, void (*handler)(int));
+void	set_prompt_signals(void);
+void	set_parent_signals(void);
+void	set_child_signals(void);
+void	set_heredoc_signals(void);
+
+#endif

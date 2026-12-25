@@ -20,9 +20,8 @@ static void	read_heredoc_input(t_shell *shell, int temp_fd, t_redir_file *file)
 	while (1)
 	{
 		line = readline("> ");
-		if (!line)
-			break ;
-		if (ft_strcmp(line, file->filename) == 0)
+		if (!line || g_signal == SIGINT
+			|| ft_strcmp(line, file->filename) == 0)
 		{
 			free(line);
 			break ;
@@ -50,6 +49,8 @@ static int	create_heredoc_file(t_shell *shell, t_redir_file *file,
 		return (EXIT_FAILURE);
 	read_heredoc_input(shell, temp_fd, file);
 	close(temp_fd);
+	if (g_signal == SIGINT)
+		return (EXIT_FAILURE);
 	return (EXIT_SUCCESS);
 }
 

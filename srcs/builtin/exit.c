@@ -18,7 +18,7 @@ static int	get_ecode(char *param, bool *temp)
 
 	i = 0;
 	if (!param)
-		return (g_ecode);
+		return (0);
 	while (ft_isspace(param[i]))
 		i++;
 	if (param[i] == '\0')
@@ -58,7 +58,7 @@ int	exec_exit(t_shell *shell, char **args)
 	if (check_commands(shell))
 		ft_putendl_fd("exit", 2);
 	if (!args || !args[0])
-		ecode = g_ecode;
+		ecode = shell->last_exitcode;
 	else
 	{
 		ecode = get_ecode(args[0], &temp);

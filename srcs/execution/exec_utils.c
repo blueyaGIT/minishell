@@ -16,21 +16,26 @@ int	process_heredocs(t_shell *shell)
 {
 	t_command		*cmd;
 	t_redir_file	*file;
+	int				status;
 
+	status = EXIT_SUCCESS;
+	set_heredoc_signals();
 	cmd = shell->cmd_list;
-	while (cmd)
+	while (cmd && status == EXIT_SUCCESS)
 	{
 		file = NULL;
 		if (cmd->io)
 			file = cmd->io->files;
-		while (file)
+		while (file && status == EXIT_SUCCESS)
 		{
-			if (file->type == T_HEREDOC
-				&& exec_heredoc(shell, file) != EXIT_SUCCESS)
-				return (EXIT_FAILURE);
+			if (file->type == T_HEREDOC)
+				status = exec_heredoc(shell, file);
 			file = file->next;
 		}
 		cmd = cmd->next;
 	}
-	return (EXIT_SUCCESS);
+	set_prompt_signals();
+	if (g_signal == SIGINT)
+		return (g_signal = 0, 130);
+	return (status);
 }

@@ -68,24 +68,24 @@ static void	configure_env(t_shell *shell)
 	if (!shell->env)
 	{
 		ft_printf(RED "Error: FAILED TO ALLOCATE SHELL->ENV" RESET);
-		kill_shell(shell, g_ecode);
+		kill_shell(shell, EXIT_FAILURE);
 	}
 	if (!getcwd(temp, PATH_MAX))
 	{
 		ft_printf(RED "Error: FAILED TO GET CURRENT WORKING DIRECTORY" RESET);
-		kill_shell(shell, g_ecode);
+		kill_shell(shell, EXIT_FAILURE);
 	}
 	shell->env[0] = ft_strjoin("PWD=", temp);
 	if (!shell->env[0])
 	{
 		ft_printf(RED "Error: FAILED TO SET PWD IN SHELL->ENV[0]" RESET);
-		kill_shell(shell, g_ecode);
+		kill_shell(shell, EXIT_FAILURE);
 	}
 	shell->env[1] = ft_strdup("SHLVL=1");
 	if (!shell->env[1])
 	{
 		ft_printf(RED "Error: FAILED TO SET SHLVL IN SHELL->ENV[1]" RESET);
-		kill_shell(shell, g_ecode);
+		kill_shell(shell, EXIT_FAILURE);
 	}
 	shell->env[2] = NULL;
 }

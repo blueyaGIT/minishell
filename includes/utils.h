@@ -15,7 +15,6 @@
 
 # include "minishell.h"
 
-void	ft_print_logo(char **envp);
 void	ft_free_command(t_command *cmd);
 void	ft_free_io(t_redir *io);
 char	*find_command_path(t_shell *shell, char *cmd);
