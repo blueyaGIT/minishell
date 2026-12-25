@@ -12,24 +12,6 @@
 
 #include "minishell.h"
 
-static bool	is_operator(char c)
-{
-	return (c == '|' || c == '<' || c == '>');
-}
-
-static t_token_type	get_operator_type(char *input)
-{
-	if (input[0] == '|')
-		return (T_PIPE);
-	if (input[0] == '<' && input[1] == '<')
-		return (T_HEREDOC);
-	if (input[0] == '>' && input[1] == '>')
-		return (T_APPEND);
-	if (input[0] == '<')
-		return (T_REDIR_IN);
-	return (T_REDIR_OUT);
-}
-
 static int	get_word_length(char *input)
 {
 	int		len;
@@ -47,38 +29,51 @@ static int	get_word_length(char *input)
 	return (len);
 }
 
-static bool	add_next_token(t_token **tokens, char *input, int *i)
+static int	get_token_length(char *str, t_token_type *type)
 {
+	if (str[0] == '|')
+		return (*type = T_PIPE, 1);
+	if (str[0] == '<' && str[1] == '<')
+		return (*type = T_HEREDOC, 2);
+	if (str[0] == '<')
+		return (*type = T_REDIR_IN, 1);
+	if (str[0] == '>' && str[1] == '>')
+		return (*type = T_APPEND, 2);
+	if (str[0] == '>')
+		return (*type = T_REDIR_OUT, 1);
+	*type = T_WORD;
+	return (get_word_length(str));
+}
+
+static bool	add_token(t_shell *shell, t_token **tokens, int *i)
+{
+	char			*start;
 	t_token_type	type;
 	int				len;
+	char			*value;
 
-	if (is_operator(input[*i]))
-	{
-		type = get_operator_type(input + *i);
-		len = 1 + (type == T_HEREDOC || type == T_APPEND);
-	}
-	else
-	{
-		type = T_WORD;
-		len = get_word_length(input + *i);
-	}
-	if (!add_token(tokens, type, ft_substr(input, *i, len)))
+	start = shell->input + *i;
+	len = get_token_length(start, &type);
+	value = gc_add(shell, ft_substr(start, 0, len), GC_LINE);
+	if (!append_token(shell, tokens, type, value))
 		return (false);
 	*i += len;
 	return (true);
 }
 
-bool	lexer(char *input, t_token **tokens)
+t_token	*lexer(t_shell *shell)
 {
-	int	i;
+	t_token	*tokens;
+	int		i;
 
+	tokens = NULL;
 	i = 0;
-	while (input[i])
+	while (shell->input[i])
 	{
-		if (ft_isspace(input[i]))
+		if (ft_isspace(shell->input[i]))
 			i++;
-		else if (!add_next_token(tokens, input, &i))
-			return (false);
+		else if (!add_token(shell, &tokens, &i))
+			return (NULL);
 	}
-	return (true);
+	return (tokens);
 }

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   token_utils.c                                      :+:      :+:    :+:   */
+/*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -21,41 +21,39 @@ char	update_quote(char quote, char c)
 	return (quote);
 }
 
+bool	is_operator(char c)
+{
+	return (c == '|' || c == '<' || c == '>');
+}
+
 bool	is_redirection(t_token_type type)
 {
 	return (type == T_REDIR_IN || type == T_REDIR_OUT
 		|| type == T_APPEND || type == T_HEREDOC);
 }
 
-bool	add_token(t_token **tokens, t_token_type type, char *value)
+bool	append_token(t_shell *shell, t_token **tokens, t_token_type type,
+		char *value)
 {
 	t_token	*new;
 	t_token	*last;
 
-	new = malloc(sizeof(t_token));
-	if (!new || !value)
-		return (free(new), free(value), false);
+	if (!value)
+		return (false);
+	new = gc_malloc(shell, sizeof(t_token), GC_LINE);
+	if (!new)
+		return (false);
 	new->type = type;
 	new->value = value;
 	new->next = NULL;
 	if (!*tokens)
-		return (*tokens = new, true);
+	{
+		*tokens = new;
+		return (true);
+	}
 	last = *tokens;
 	while (last->next)
 		last = last->next;
 	last->next = new;
 	return (true);
-}
-
-void	free_tokens(t_token *tokens)
-{
-	t_token	*next;
-
-	while (tokens)
-	{
-		next = tokens->next;
-		free(tokens->value);
-		free(tokens);
-		tokens = next;
-	}
 }

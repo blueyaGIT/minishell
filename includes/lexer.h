@@ -15,9 +15,10 @@
 
 # include "minishell.h"
 
-bool	lexer(char *input, t_token **tokens);
-bool	add_token(t_token **tokens, t_token_type type, char *value);
-void	free_tokens(t_token *tokens);
+t_token	*lexer(t_shell *shell);
+bool	append_token(t_shell *shell, t_token **tokens, t_token_type type,
+			char *value);
+bool	is_operator(char c);
 bool	is_redirection(t_token_type type);
 char	update_quote(char quote, char c);
 

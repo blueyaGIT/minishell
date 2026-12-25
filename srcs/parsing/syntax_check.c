@@ -12,15 +12,7 @@
 
 #include "minishell.h"
 
-static bool	has_unclosed_quote(char *input)
-{
-	char	quote;
 
-	quote = 0;
-	while (*input)
-		quote = update_quote(quote, *input++);
-	return (quote != 0);
-}
 
 static char	*find_unexpected_token(t_token *token)
 {
@@ -40,15 +32,6 @@ static char	*find_unexpected_token(t_token *token)
 		return ("newline");
 	return (NULL);
 }
-
-bool	valid_quotes(char *input)
-{
-	if (!has_unclosed_quote(input))
-		return (true);
-	ft_putendl_fd("minishell: syntax error: unclosed quote", STDERR_FILENO);
-	return (false);
-}
-
 bool	valid_syntax(t_token *tokens)
 {
 	char	*unexpected;

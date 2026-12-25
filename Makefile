@@ -45,12 +45,13 @@ SRCS		= main.c \
 			  io/init_io.c \
 			  io/refresh_io.c \
 			  lexer/lexer.c \
-			  lexer/token_utils.c \
+			  lexer/lexer_utils.c \
 			  parsing/add_redirection.c \
 			  parsing/build_commands.c \
 			  parsing/command_utils.c \
 			  parsing/parsing.c \
 			  parsing/syntax_check.c \
+			  parsing/validate_input.c \
 			  pipes/kill_pipes.c \
 			  pipes/pipes_init.c \
 			  pipes/refresh_pipes.c \
