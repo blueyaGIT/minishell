@@ -36,6 +36,7 @@ SRCS		= main.c \
 			  execution/exec_utils.c \
 			  execution/ft_exec.c \
 			  expander/expand_dollar.c \
+			  expander/expand_heredoc.c \
 			  expander/expand_utils.c \
 			  expander/expand_word.c \
 			  gc/gc_add.c \

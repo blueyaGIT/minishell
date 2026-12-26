@@ -6,7 +6,7 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 19:00:00 by lkloters          #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/26 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	get_name_length(char *str)
 {
 	int	len;
 
-	if (ft_isdigit(str[0]) || str[0] == '?')
+	if (ft_isdigit(*str) || *str == '?')
 		return (1);
 	len = 0;
 	while (ft_isalnum(str[len]) || str[len] == '_')
@@ -24,19 +24,16 @@ static int	get_name_length(char *str)
 	return (len);
 }
 
-static char	*get_value(t_expand *x, char *str, int len)
+static char	*get_value(t_expand *x, char *name, int len)
 {
-	char	*name;
-	char	*value;
+	char	*key;
 
-	if (str[0] == '?')
-		return (ft_itoa(x->shell->last_exitcode));
-	name = ft_substr(str, 0, len);
-	if (!name)
-		return (x->error = true, NULL);
-	value = env_get(x->shell->env, name);
-	free(name);
-	return (value);
+	if (*name == '?')
+		return (gc_add(x->shell, ft_itoa(x->shell->last_exitcode), GC_LINE));
+	key = gc_add(x->shell, ft_substr(name, 0, len), GC_LINE);
+	if (!key)
+		return (NULL);
+	return (gc_add(x->shell, env_get(x->shell->env, key), GC_LINE));
 }
 
 static void	add_split_value(t_expand *x, char *value)
@@ -58,7 +55,6 @@ static void	add_split_value(t_expand *x, char *value)
 	}
 }
 
-/* str starts at the $; returns how many characters were used */
 int	expand_dollar(t_expand *x, char *str)
 {
 	char	*value;
@@ -74,6 +70,5 @@ int	expand_dollar(t_expand *x, char *str)
 		add_split_value(x, value);
 	else if (value)
 		add_text(x, value, ft_strlen(value));
-	free(value);
 	return (len + 1);
 }
