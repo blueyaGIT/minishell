@@ -6,7 +6,7 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:43:07 by dalbano           #+#    #+#             */
-/*   Updated: 2026/12/25 12:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/27 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,18 +58,13 @@ typedef struct s_shell
 	char				*input;
 	char				**env;
 	t_command			*cmd_list;
-	bool				has_error;
-	int					amount_here;
 	int					last_exitcode;
 	pid_t				pid;
 }						t_shell;
 
 bool					shell_init(t_shell *shell, char **envp);
-t_shell					*get_shell(void);
 int						kill_shell(t_shell *shell, int ecode);
-void					refresh_shell(t_shell *shell);
 void					ft_free_shell(t_shell *shell);
 void					reload_shell(t_shell *shell);
-void					free_command_list(t_command *cmd_list);
 
 #endif /* SHELL_H */

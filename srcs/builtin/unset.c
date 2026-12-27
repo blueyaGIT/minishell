@@ -6,23 +6,13 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:44:59 by dalbano           #+#    #+#             */
-/*   Updated: 2025/09/08 14:54:54 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/27 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-// static int	is_valid_identifier(t_shell *shell, char *str)
-// {
-// 	int	idx;
-
-// 	idx = env_idx(shell->env, str);
-// 	if (idx == -1)
-// 		return (0);
-// 	return (idx);
-// }
-
-static bool	remove_env_var(t_shell *shell, char *varname)
+bool	remove_env_var(t_shell *shell, char *varname)
 {
 	int	idx;
 	int	i;

@@ -6,7 +6,7 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:43:15 by dalbano           #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/27 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include "minishell.h"
 
-void	ft_free_command(t_command *cmd);
 void	ft_free_io(t_redir *io);
 char	*find_command_path(t_shell *shell, char *cmd);
 void	ft_free_env(char **env);

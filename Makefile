@@ -57,7 +57,6 @@ SRCS		= main.c \
 			  pipes/pipes_init.c \
 			  pipes/refresh_pipes.c \
 			  shell/kill_shell.c \
-			  shell/refresh_shell.c \
 			  shell/shell_init.c \
 			  shell/shell_utils.c \
 			  signals/init_signals.c \

@@ -55,7 +55,7 @@ char	**expand_word(t_shell *shell, char *raw, bool split)
 		return (NULL);
 	x.words[0] = NULL;
 	i = expand_tilde(&x, raw);
-	while (raw[i] && x.error)
+	while (raw[i] && !x.error)
 		i += expand_char(&x, raw + i);
 	end_word(&x);
 	if (x.error)

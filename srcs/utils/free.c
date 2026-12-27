@@ -6,7 +6,7 @@
 /*   By: lkloters <lkloters@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 14:47:30 by dalbano           #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:00 by lkloters         ###   ########.fr       */
+/*   Updated: 2026/12/27 12:00:00 by lkloters         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,35 +41,4 @@ void	ft_free_env(char **env)
 		free(env);
 		env = NULL;
 	}
-}
-
-void	help_free(t_command *cmd)
-{
-	if (cmd->cmd)
-		free(cmd->cmd);
-	if (cmd->cpath)
-		free(cmd->cpath);
-}
-
-void	ft_free_command(t_command *cmd)
-{
-	int	i;
-
-	i = 0;
-	if (!cmd)
-		return ;
-	help_free(cmd);
-	if (cmd->args)
-	{
-		while (cmd->args[i])
-		{
-			free(cmd->args[i]);
-			i++;
-		}
-		free(cmd->args);
-	}
-	if (cmd->pipe_fd)
-		free(cmd->pipe_fd);
-	ft_free_io(cmd->io);
-	free(cmd);
 }
